@@ -247,7 +247,8 @@
       /* ---------- Mobile: one-view compression ---------- */
       @media (max-width: 899px) {
         .wrap { padding: 10px 14px 12px; place-items: start center; }
-        .hub { gap: 8px; }
+        .hub { gap: 7px; }
+        .cover { aspect-ratio: 3.2 / 1; object-fit: cover; object-position: center 40%; }
         .profile {
           grid-template-columns: 64px 1fr;
           justify-items: start;
@@ -258,26 +259,26 @@
         .avatar { width: 60px; height: 60px; grid-row: 1 / 3; }
         .name-row { justify-content: flex-start; gap: 8px; }
         h1 { font-size: 25px; }
-        .bio { font-size: 12.5px; line-height: 1.5; }
+        .bio { font-size: 12.5px; line-height: 1.45; }
         .bio .bio-line { white-space: nowrap; }
         .bio .en { font-size: 11px; }
         .bio .zh { font-size: 11px; }
         .badges { grid-column: 2; justify-self: start; font-size: 10px; padding: 4px 9px; letter-spacing: 0.04em; }
         .links { gap: 6px; }
-        .card { grid-template-columns: 38px 1fr auto; gap: 11px; min-height: 50px; padding: 5px 12px 5px 9px; border-radius: 6px; }
-        .tile { width: 38px; height: 38px; border-radius: 6px; }
+        .card { grid-template-columns: 36px 1fr auto; gap: 11px; min-height: 48px; padding: 4px 12px 4px 8px; border-radius: 6px; }
+        .tile { width: 36px; height: 36px; border-radius: 6px; }
         .tile svg { width: 19px; height: 19px; }
         .card .ttl { font-size: 15px; }
         .card .ttl .en { font-size: 11.5px; margin-left: 5px; }
-        .card .sub { font-size: 11.5px; line-height: 1.4; margin-top: 1px; }
-        .card .sub .tr { font-size: 10px; line-height: 1.35; margin-top: 0; }
+        .card .sub { font-size: 11.5px; line-height: 1.32; margin-top: 1px; }
+        .card .sub .tr { font-size: 10px; line-height: 1.28; margin-top: 0; }
         .soon { font-size: 9.5px; padding: 4px 7px; }
         .social { margin-top: 4px !important; gap: 8px; }
-        .soc { min-height: 42px; padding: 5px 11px; border-radius: 6px; gap: 9px; }
-        .soc .x { width: 29px; height: 29px; border-radius: 6px; }
+        .soc { min-height: 38px; padding: 4px 11px; border-radius: 6px; gap: 9px; }
+        .soc .x { width: 26px; height: 26px; border-radius: 6px; }
         .soc .who b { font-size: 13px; }
         .soc .who span { font-size: 10.5px; }
-        footer { font-size: 10.5px; line-height: 1.5; }
+        footer { font-size: 10px; line-height: 1.4; }
         footer br { display: none; }
         footer .en::before { content: " / "; }
         footer .zh::before { content: " / "; }
@@ -312,7 +313,7 @@
             <span class="bio-line">イラスト｜二次創作＆オリジナル</span>
             <span class="bio-line en">Fan art &amp; originals, made using AI</span>
             <span class="bio-line zh">插畫｜二創與原創（使用 AI 創作）</span>
-            <span class="bio-line en">Full set → Patreon｜Single → BOOTH</span>
+            <span class="bio-line en">Full set → Patreon｜Single → Patreon / BOOTH</span>
           </p>
           <p class="badges">X 120K+ · Series #37 · JP / EN / 繁中</p>
         </section>
@@ -335,7 +336,7 @@
             </span>
             <span class="txt">
               <span class="ttl">Patreon<span class="en">FULL SETS</span><span class="r18">R18</span></span>
-              <span class="sub" style="display:block">フルセット・限定作品はこちら（EICanvas）<span class="tr">Full sets &amp; exclusives · 完整套組與限定作品</span></span>
+              <span class="sub" style="display:block">フルセット・限定作品はこちら（EICanvas）。単品購入もできます<span class="tr">Full sets &amp; exclusives — singles available too · 完整套組與限定作品，單品也可購買</span></span>
             </span>
             <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
@@ -346,7 +347,7 @@
             </span>
             <span class="txt">
               <span class="ttl">BOOTH<span class="en">DOWNLOADS</span><span class="r18">R18</span></span>
-              <span class="sub" style="display:block">支援サイトに投稿した作品も、単品で販売しています<span class="tr">Works from my support sites, also sold individually · 支援網站的作品也有單品販售</span></span>
+              <span class="sub" style="display:block">作品の単品販売（ダウンロード）はこちら<span class="tr">Single-work downloads · 單品下載販售</span></span>
             </span>
             <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
