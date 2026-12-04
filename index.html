@@ -209,6 +209,41 @@
         white-space: nowrap;
       }
 
+
+      /* ---------- Free posts band ---------- */
+      .free-band { grid-column: 1 / -1; display: grid; gap: 10px; }
+      .free-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .free-head h2 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: 0.01em; }
+      .free-head .en { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--accent); }
+      .free-head .note { font-size: 11.5px; color: var(--ink-faint); font-weight: 500; }
+      .free-track {
+        display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+      }
+      .free-card {
+        flex: 0 0 148px; scroll-snap-align: start;
+        display: grid; gap: 7px; text-decoration: none;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+        padding: 8px; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      a.free-card:hover { border-color: var(--accent); box-shadow: var(--glow); }
+      .free-thumb { position: relative; display: block; border-radius: 4px; overflow: hidden; background: var(--panel-2); aspect-ratio: 4 / 5; }
+      .free-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
+      .free-thumb .ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-faint); font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; }
+      .free-new {
+        position: absolute; top: 6px; right: 6px;
+        font-family: "Archivo", sans-serif; font-size: 10px; font-weight: 900; letter-spacing: 0.08em;
+        color: #fff; background: var(--r18); border-radius: 4px; padding: 3px 7px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      }
+      .free-title { font-size: 12px; font-weight: 700; line-height: 1.45; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.9em; }
+      .free-date { font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink-faint); }
+      @media (max-width: 899px) {
+        .free-card { flex-basis: 128px; }
+        .free-head h2 { font-size: 15.5px; }
+      }
+
       /* ---------- Social row ---------- */
       .social-head {
         display: flex; align-items: center; gap: 12px;
@@ -385,6 +420,16 @@
           </a>
         </nav>
 
+
+        <section class="free-band" aria-label="無料で見れる投稿">
+          <div class="free-head">
+            <h2>無料で見れる投稿</h2>
+            <span class="en">FREE POSTS</span>
+            <span class="note">Free on Patreon · 在 Patreon 免費公開</span>
+          </div>
+          <div class="free-track" id="freeTrack"></div>
+        </section>
+
         <div class="social-block">
           <div class="social-head" aria-hidden="true">FOLLOW ON X · 在 X 追蹤</div>
           <div class="social" style="margin-top:12px">
@@ -407,6 +452,53 @@
         </footer>
       </main>
     </div>
+
+  <script>
+    (function () {
+      var FALLBACK = [["[Samples] Changli & Jinhsi / Chisa_Lingerie / Sunna_BoyfriendShirt 6Pics", "2026-12-03", "", "https://www.patreon.com/EICanvas/posts/samples-changli-177157590"], ["【Free】 X post Sunna", "2026-11-30", "", "https://www.patreon.com/EICanvas/posts/free-x-post-176819707"], ["【Samples】Cecilia_BoyfriendShirt / セシリア 彼シャツ ZZZ 3Pics", "2026-11-30", "", "https://www.patreon.com/EICanvas/posts/samples-cecilia-176789778"], ["【Samples】Eldreda&Lindverne&Dracaene_Lingerie&Nude / エルダ＆リンドヴェルヌ＆ドラキナ ランジェリー・ヌード Sunbringer 6Pics", "2026-11-28", "", "https://www.patreon.com/EICanvas/posts/samples-eldreda-176623605"], ["【Free】 X post Belle & Vivian", "2026-11-24", "", "https://www.patreon.com/EICanvas/posts/free-x-post-176259158"], ["【Samples】 Kafka＆Robin / ロビンとカフカHSR 2Pics", "2026-11-23", "", "https://www.patreon.com/EICanvas/posts/samples-kafka-176157855"], ["【Samples】 Kafka_Lingerie / カフカ ランジェリー HSR 5Pics", "2026-11-23", "", "https://www.patreon.com/EICanvas/posts/samples-kafka-176153461"], ["【Samples】 Robin_Lingerie / ロビン ランジェリー HSR 5Pics", "2026-11-21", "", "https://www.patreon.com/EICanvas/posts/samples-robin-175986203"], ["【sample】 Sex_with_Hoshimi Miyabi / 星見雅とえっち Zenless Zone Zero 129P", "2026-11-18", "", "https://www.patreon.com/EICanvas/posts/sample-sex-with-175697458"], ["【sample】 Komaro Michinoku (Even the Student Council Has Its Holes!) / 陸奥こまろ (生徒会にも穴はある！)", "2026-11-16", "", "https://www.patreon.com/EICanvas/posts/sample-komaro-lu-175494199"], ["Sample illustration / Rina リナ Zenless Zone Zero", "2026-11-03", "", "https://www.patreon.com/EICanvas/posts/sample-rina-rina-174287221"], ["Sample illustration /  Remielle Dan レミエール・ダン", "2026-10-29", "", "https://www.patreon.com/EICanvas/posts/sample-remielle-173757964"], ["Sample illustration /  Ye Shunguang 葉瞬光", "2026-10-28", "", "https://www.patreon.com/EICanvas/posts/sample-ye-xie-173655210"], ["Lucia Elowen リュシア / Zenless Zone Zero", "2026-10-21", "", "https://www.patreon.com/EICanvas/posts/lucia-elowen-172996935"], ["【Free】リコ/ポケモン", "2026-09-27", "", "https://www.patreon.com/EICanvas/posts/free-riko-170697345"], ["月城柳", "2026-04-13", "", "https://www.patreon.com/EICanvas/posts/yue-cheng-liu-155493288"]];
+      var GVIZ = "https://docs.google.com/spreadsheets/d/1RxVpUyIMdt8g3jUB30b6NQcZ-07iZYxNyq89wyzHohg/gviz/tq?tqx=out:json&sheet=free_posts";
+      function postId(url) { var m = String(url || "").replace(/\/+$/, "").match(/(\d+)$/); return m ? m[1] : ""; }
+      function isNew(dateStr) {
+        var d = new Date(dateStr + "T00:00:00"); if (isNaN(d)) return false;
+        var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var diff = Math.round((today - d) / 86400000); return diff >= 0 && diff <= 14;
+      }
+      function render(rows) {
+        var track = document.getElementById("freeTrack"); if (!track) return;
+        rows = rows.filter(function (r) { return r[0] && r[3]; }).slice();
+        rows.sort(function (a, b) { return String(b[1]).localeCompare(String(a[1])); });
+        track.innerHTML = "";
+        rows.forEach(function (r) {
+          var title = r[0], date = r[1], thumb = r[2], url = r[3], id = postId(url);
+          var a = document.createElement("a");
+          a.className = "free-card"; a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+          var th = document.createElement("span"); th.className = "free-thumb";
+          var src = thumb || (id ? "free/" + id + ".jpg" : "");
+          if (src) {
+            var img = document.createElement("img");
+            img.src = src; img.alt = title; img.loading = "lazy";
+            img.onerror = function () { img.remove(); var ph = document.createElement("span"); ph.className = "ph"; ph.textContent = "EI"; th.appendChild(ph); };
+            th.appendChild(img);
+          } else {
+            var ph = document.createElement("span"); ph.className = "ph"; ph.textContent = "EI"; th.appendChild(ph);
+          }
+          if (isNew(date)) { var b = document.createElement("span"); b.className = "free-new"; b.textContent = "NEW"; th.appendChild(b); }
+          var t = document.createElement("span"); t.className = "free-title"; t.textContent = title;
+          var dt = document.createElement("span"); dt.className = "free-date"; dt.textContent = date;
+          a.appendChild(th); a.appendChild(t); a.appendChild(dt);
+          track.appendChild(a);
+        });
+      }
+      render(FALLBACK);
+      fetch(GVIZ).then(function (res) { return res.text(); }).then(function (text) {
+        var json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
+        var rows = ((json.table && json.table.rows) || []).map(function (row) {
+          return (row.c || []).map(function (c) { return c && c.v != null ? String(c.v) : ""; });
+        }).filter(function (r) { return r[0] && r[0] !== "title" && r[3]; });
+        if (rows.length) render(rows);
+      }).catch(function () { /* keep fallback */ });
+    })();
+  </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba3b705765fe49e8a0184ad787cc1f19"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
