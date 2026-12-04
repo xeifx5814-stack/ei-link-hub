@@ -467,6 +467,7 @@
         var track = document.getElementById("freeTrack"); if (!track) return;
         rows = rows.filter(function (r) { return r[0] && r[3]; }).slice();
         rows.sort(function (a, b) { return String(b[1]).localeCompare(String(a[1])); });
+        rows = rows.slice(0, 20);
         track.innerHTML = "";
         rows.forEach(function (r) {
           var title = r[0], date = r[1], thumb = r[2], url = r[3], id = postId(url);
