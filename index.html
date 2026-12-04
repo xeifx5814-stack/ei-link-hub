@@ -466,7 +466,7 @@
       function render(rows) {
         var track = document.getElementById("freeTrack"); if (!track) return;
         rows = rows.filter(function (r) { return r[0] && r[3]; }).slice();
-        rows.sort(function (a, b) { return String(b[1]).localeCompare(String(a[1])); });
+        rows.sort(function (a, b) { var d = String(b[1]).localeCompare(String(a[1])); if (d) return d; return (parseInt(postId(b[3]), 10) || 0) - (parseInt(postId(a[3]), 10) || 0); });
         rows = rows.slice(0, 20);
         track.innerHTML = "";
         rows.forEach(function (r) {
