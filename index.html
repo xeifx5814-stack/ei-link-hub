@@ -427,11 +427,11 @@
         </nav>
 
 
-        <section class="free-band" aria-label="新着投稿">
+        <section class="free-band" aria-label="無料で見れる投稿">
           <div class="free-head">
-            <h2>新着投稿</h2>
-            <span class="en">LATEST POSTS</span>
-            <span class="note">無料＋有料R18 · Free &amp; paid (R18) on Patreon · 免費與付費（R18）投稿</span>
+            <h2>無料で見れる投稿</h2>
+            <span class="en">FREE POSTS</span>
+            <span class="note">Free on Patreon · 在 Patreon 免費公開</span>
           </div>
           <div class="free-track" id="freeTrack"></div>
         </section>
@@ -498,7 +498,8 @@
           track.appendChild(a);
         });
       }
-      render(FALLBACK.concat(FALLBACK_PAID));
+      var SHOW_PAID = false; /* paid NSFW cards held back until thumbnails are decided */
+      render(SHOW_PAID ? FALLBACK.concat(FALLBACK_PAID) : FALLBACK);
       function fetchSheet(name, paid) {
         return fetch(GVIZ_BASE + name).then(function (res) { return res.text(); }).then(function (text) {
           var json = JSON.parse(text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1));
@@ -509,7 +510,7 @@
           }).filter(function (r) { return r[0] && r[0] !== "title" && r[3]; });
         });
       }
-      Promise.allSettled([fetchSheet("free_posts", false), fetchSheet("paid_posts", true)])
+      Promise.allSettled(SHOW_PAID ? [fetchSheet("free_posts", false), fetchSheet("paid_posts", true)] : [fetchSheet("free_posts", false)])
         .then(function (results) {
           var rows = [];
           results.forEach(function (res) { if (res.status === "fulfilled") rows = rows.concat(res.value); });
