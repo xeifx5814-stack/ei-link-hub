@@ -427,11 +427,11 @@
         </nav>
 
 
-        <section class="free-band" aria-label="無料で見れる投稿">
+        <section class="free-band" aria-label="新着投稿">
           <div class="free-head">
-            <h2>無料で見れる投稿</h2>
-            <span class="en">FREE POSTS</span>
-            <span class="note">Free on Patreon · 在 Patreon 免費公開</span>
+            <h2>新着投稿</h2>
+            <span class="en">LATEST POSTS</span>
+            <span class="note">無料＋有料R18 · Free &amp; paid (R18) on Patreon · 免費與付費（R18）投稿</span>
           </div>
           <div class="free-track" id="freeTrack"></div>
         </section>
@@ -498,7 +498,7 @@
           track.appendChild(a);
         });
       }
-      var SHOW_PAID = false; /* paid NSFW cards held back until thumbnails are decided */
+      var SHOW_PAID = true; /* paid NSFW cards use Patreon blurred previews (2026-12-11) */
       render(SHOW_PAID ? FALLBACK.concat(FALLBACK_PAID) : FALLBACK);
       function fetchSheet(name, paid) {
         return fetch(GVIZ_BASE + name).then(function (res) { return res.text(); }).then(function (text) {
