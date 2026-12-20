@@ -485,7 +485,13 @@
           if (src) {
             var img = document.createElement("img");
             img.src = src; img.alt = title; img.loading = "lazy";
-            img.onerror = function () { img.remove(); var ph = document.createElement("span"); ph.className = "ph"; ph.textContent = "EI"; th.appendChild(ph); };
+            img.onerror = function () {
+              // A thumbnail uploaded after the card first appeared can leave a
+              // cached 404 in the browser; retry once cache-busted before
+              // falling back to the placeholder.
+              if (!img.dataset.retried) { img.dataset.retried = "1"; img.src = src + (src.indexOf("?") >= 0 ? "&" : "?") + "v=" + Date.now(); return; }
+              img.remove(); var ph = document.createElement("span"); ph.className = "ph"; ph.textContent = "EI"; th.appendChild(ph);
+            };
             th.appendChild(img);
           } else {
             var ph = document.createElement("span"); ph.className = "ph"; ph.textContent = "EI"; th.appendChild(ph);
